@@ -5,6 +5,7 @@
 **Where the facts come from.**
 
 - Issue text, comments, assignees, parent/child links and dates come from the GitHub API on 11 Dec 2026. Nothing in the "Original" and "Comments" sections has been edited.
+- **Refreshed on 11 Dec 2026 (about 14:30 UTC)** after the team changed assignees and edited or added comments on #10, #17, #18 and #19. Assignee tables, comment text, leadership notes and the "things that don't add up" section below reflect that refresh. The issue bodies themselves did not change.
 - The "In plain words", "How to approach it" and "What it touches" sections are my reading of the issues, checked against all 154 pages of the new docs in `Snayu_AI\lychd\docs` (see section 3b for what they do and do not contain) and the code in `Snayu_AI\lychd\src` (commit `fca59a1`, `dev` and `main`). They are interpretation, not something the team wrote. Where I am inferring, I say so.
 - The repo has no pull request linked to any issue yet (`closed_by_pull_requests` is empty everywhere). PR #9 (Chirayu's "Feature/bootstrap paths") is open, but it is not attached to an issue.
 
@@ -13,11 +14,11 @@
 | GitHub name | Role in these issues |
 | --- | --- |
 | `zenithruneblade` | Author of every open issue (#10 to #26) and of the latest commits. |
-| `geeked-anshuk666` | You. Assigned to #16 to #26 (the Linux/macOS/Windows bootstrap track) and "leads" most of them. Also did #4 and #5 (closed). |
-| `NavSrijan` | Your partner on #16 to #26. Leads #17, supports the rest. Did #6 (closed). |
-| `Kiranchaudhary537` | Assigned to the Altar UI track (#10 to #15). Did #3 (closed). |
-| `ChirayuBatra99` | Assigned to the Altar UI track (#10 to #15). Opened #3 to #7 and closed them. Author of open PR #9. |
-| `morichika33` | Assigned to #10. Wrote the "plain summary" comments on #10, #17, #18 and #19. The comment on #10 names "Debayan", so this is probably Debayan's account, but the issues do not say so. |
+| `geeked-anshuk666` | You. Assigned to #16, #19 and #20 to #26. **No longer assigned to #17 and #18** (changed on 11 Dec). Now the sole assignee of #19, and its comment says "Lead Anshuk". Still named as leader in the bodies of #16, #18 and #20 to #26. Also did #4 and #5 (closed). |
+| `NavSrijan` | Your partner on #16 and #20 to #26. **Now the sole assignee of #18** (its comment says Nav leads, Anshuk supports). **No longer assigned to #17 and #19.** Did #6 (closed). |
+| `Kiranchaudhary537` | Assigned to the Altar UI track (#11, #13, #14, #15), **removed from #10**. **Now the sole assignee of #17** (comment: "is leading"). Did #3 (closed). |
+| `ChirayuBatra99` | Assigned to the Altar UI track (#10, #11, #13, #14, #15). Named lead on #10 (with Debayan). Opened #3 to #7 and closed them. Author of open PR #9. |
+| `morichika33` | Assigned to #10. Wrote the "plain summary" comments on #10, #17, #18 and #19, and the leadership notes in them (edited on 11 Dec). The comment on #10 names "Debayan" as a lead, so this is probably Debayan's account, but the issues do not say so. |
 
 ---
 
@@ -73,7 +74,7 @@ CLOSED (the pre-reset onboarding tasks, 3 to 7)
 - Track B: #17 install, #18 bind, #19 Vessel startup, #20 services + Reactor, then #21 init (which uses all of them), with #22 reviewing the interfaces as they land. Then #23/#24/#25 for macOS and Windows.
 - Then #26, after #21, #23 and #11.
 
-**Work that is yours.** Every issue from #16 to #26 lists you as an assignee. Most say "Anshuk leads this issue, with Nav supporting"; #17 flips it ("Nav leads, Anshuk supporting"). One of them, #19, has a leadership conflict between its body and its comment. See the "Things that don't add up" section at the end.
+**Work that is yours (after the 11 Dec assignee changes).** You are still an assignee on #16, #19 and #20 to #26. You were **removed as assignee from #17 and #18**: #17 now belongs to Kiran alone and #18 to Nav alone. On #19 you are now the **only** assignee, and its comment now agrees with the body ("Lead Anshuk"). Most bodies still say "Anshuk leads this issue, with Nav supporting"; the bodies of #17 ("Nav leads") and #18 ("Anshuk leads") now disagree with the new assignees and comments. See the "Things that don't add up" section at the end.
 
 ---
 
@@ -226,8 +227,8 @@ Nothing by itself. Its children touch `docs/altar/` (design) and `src/clients/we
 | --- | --- |
 | State | Open, project status **Todo** (the only Altar issue that is "Todo", so it is the live one) |
 | Author | zenithruneblade |
-| Assignees | Kiranchaudhary537, ChirayuBatra99, morichika33 |
-| Created / updated | 2026-12-09 22:49 / 2026-12-10 13:42 (UTC) |
+| Assignees | ChirayuBatra99, morichika33 (Kiranchaudhary537 was removed on 11 Dec) |
+| Created / updated | 2026-12-09 22:49 / 2026-12-11 14:29 (UTC) |
 | Parent | #12 |
 | Sub-issues | none |
 | Comments | 1 |
@@ -256,11 +257,11 @@ Nothing by itself. Its children touch `docs/altar/` (design) and `src/clients/we
 
 ### Comments (verbatim)
 
-**morichika33**, 2026-12-10 13:42 UTC ([link](https://github.com/hexanomicon/lychd/issues/10#issuecomment-7587961373)):
+**morichika33**, 2026-12-10 13:42 UTC, last edited 2026-12-11 14:13 UTC ([link](https://github.com/hexanomicon/lychd/issues/10#issuecomment-7587961373)):
 
 > Altar is the web UI. There's no code here, only design: for each page, write down why someone opens it, what's on screen, how editing and saving work, and where they go next. Show it with AI-drawn mockups. Start with Nexus (settings such as which folders LychD can access and which commands it can run), then the other pages. The SvelteKit UI (#11 onward) is built from these approved designs, so this task unblocks the frontend.
 >
-> Debayan, Kiran and Chirayu lead, Nav and Anshuk can be supporter in need.
+> Lead by Chirayu & Debayan
 
 ### In plain words
 
@@ -274,7 +275,7 @@ This one issue unblocks the whole front end, because #11, #13, #14 and #15 all s
 
 ### How to approach it
 
-You are listed as a supporter only ("Nav and Anshuk can be supporter in need"), so this is not your lead task. If you are pulled in, a sensible order:
+You are not assigned, and the comment no longer mentions you or Nav as supporters (the earlier version said "Nav and Anshuk can be supporter in need"). Chirayu and Debayan lead, so this is not your task. If you are pulled in anyway, a sensible order:
 
 1. Read the existing design pages in `docs/altar/` and the mockup images in `docs/assets/altar/`.
 2. Read `docs/altar/nexus/index.md`, `sandbox/paths.md`, `sandbox/execution.md` and `Sigils.md` first, because they are the most developed.
@@ -573,7 +574,7 @@ Two working rules for the track: build the **shared interface** first and the **
 
 You lead, so treat this as the coordinating issue:
 
-1. Keep the sub-issues in order. #17 (paths), #18 (bind) and #19 (Vessel) can start in parallel because they do not need each other; #20 (services/Reactor) needs the service definitions from #18; #21 (init) needs all of them; #22 starts as soon as the first Linux interfaces land.
+1. Keep the sub-issues in order. #17 (paths, now Kiran's), #18 (bind, now Nav's) and #19 (Vessel, yours) can start in parallel because they do not need each other; #20 (services/Reactor) needs the service definitions from #18; #21 (init) needs all of them; #22 starts as soon as the first Linux interfaces land.
 2. Agree on the **platform interface** early (the issue wants adapters per OS), because every sub-issue plugs into it. A good first step is a short written interface proposal that Nav and you both sign off.
 3. Make the "done" test concrete: write down (in `docs/summoning.md`) the exact clean-account walk-through for both setups, then make an automated version.
 4. Close only when that clean-account run works, including the "admin step in the middle" and the "run it twice" cases.
@@ -597,11 +598,11 @@ Everything in the sub-issues, so overall:
 | --- | --- |
 | State | Open, project status **Backlog** |
 | Author | zenithruneblade |
-| Assignees | NavSrijan, geeked-anshuk666 |
-| Created / updated | 2026-12-10 00:03 / 2026-12-10 13:36 (UTC) |
+| Assignees | Kiranchaudhary537 (NavSrijan and geeked-anshuk666 were removed on 11 Dec) |
+| Created / updated | 2026-12-10 00:03 / 2026-12-11 14:29 (UTC) |
 | Parent | #16 |
 | Sub-issues | none |
-| Comments | 1 |
+| Comments | 2 |
 | Link | https://github.com/hexanomicon/lychd/issues/17 |
 
 ### Original body (verbatim)
@@ -616,10 +617,14 @@ Everything in the sub-issues, so overall:
 
 ### Comments (verbatim)
 
-**morichika33**, 2026-12-10 13:36 UTC ([link](https://github.com/hexanomicon/lychd/issues/17#issuecomment-7587800976)):
+**morichika33**, 2026-12-10 13:36 UTC, last edited 2026-12-11 14:11 UTC ([link](https://github.com/hexanomicon/lychd/issues/17#issuecomment-7587800976)):
 
-> Install and uninstall (Nav leads, Anshuk supports, #17)
+> Install and uninstall
 > lychd install creates every folder LychD needs and prints what it created or found. The database folders get storage that supports instant snapshots for backups: Btrfs on Linux first, the Mac and Windows equivalents later. If a step needs admin rights, LychD doesn't fail. It explains why and hands the user a short script to run. Run install again and it picks up where it stopped. lychd uninstall removes everything, with options to keep the database, backups and config
+
+**morichika33**, 2026-12-11 14:09 UTC ([link](https://github.com/hexanomicon/lychd/issues/17#issuecomment-7623085394)):
+
+> @Kiranchaudhary537  is leading, @geeked-anshuk666  might come handy as support.
 
 ### In plain words
 
@@ -632,7 +637,7 @@ What it must do:
 - When something needs admin rights, **don't fail**: explain why, generate a short **reviewable script** for just those steps (through the platform adapter), and on the next run check what the admin finished and carry on as the original user.
 - `uninstall` takes options to keep the database, the backups, the config and the cache.
 
-Nav leads this one; you support.
+**Leadership changed on 11 Dec:** the body still says "Nav leads this issue, with Anshuk supporting", but the assignee is now Kiran alone and the new comment says Kiran leads and you "might come handy as support". You are no longer assigned, so any role is support only. Nav is no longer on it.
 
 ### How to approach it
 
@@ -668,8 +673,8 @@ Two covenants already record the unresolved parts, so answer them here and write
 | --- | --- |
 | State | Open, project status **Backlog** |
 | Author | zenithruneblade |
-| Assignees | NavSrijan, geeked-anshuk666 |
-| Created / updated | 2026-12-10 00:04 / 2026-12-10 13:38 (UTC) |
+| Assignees | NavSrijan (geeked-anshuk666 was removed on 11 Dec) |
+| Created / updated | 2026-12-10 00:04 / 2026-12-11 14:29 (UTC) |
 | Parent | #16 |
 | Sub-issues | none |
 | Comments | 1 |
@@ -687,12 +692,12 @@ Two covenants already record the unresolved parts, so answer them here and write
 
 ### Comments (verbatim)
 
-**morichika33**, 2026-12-10 13:38 UTC ([link](https://github.com/hexanomicon/lychd/issues/18#issuecomment-7587858224)):
+**morichika33**, 2026-12-10 13:38 UTC, last edited 2026-12-11 14:10 UTC ([link](https://github.com/hexanomicon/lychd/issues/18#issuecomment-7587858224)):
 
 > Each part of LychD has a small TOML config file called a rune. bind reads them, checks the whole setup is valid (for example, no two services on the same port), and turns them into Podman service files. That needs three pieces: a reader (TOML → Python object), a writer (Python object → TOML with a comment and default for every setting), and a converter (config → service file). Keep these generic so a Docker Compose output can be added later. Open questions: whether descriptions go in Field(description=…) or as a docstring under each field, and whether to use Jinja2 templates for the service files
 >
 >
-> Anshuk leads this issue, with Nav supporting.
+> Nav leads this issue, with Anshuk supporting.
 
 ### In plain words
 
@@ -712,7 +717,7 @@ The comment lists two open questions: do field descriptions go in `Field(descrip
 
 ### How to approach it
 
-This one is your lead, and a good deal of the groundwork exists:
+**Leadership changed on 11 Dec:** the body still says "Anshuk leads this issue, with Nav supporting", but the assignee is now Nav alone and the edited comment says "Nav leads this issue, with Anshuk supporting". You are no longer assigned, so you are the supporter. A good deal of the groundwork exists:
 
 1. Read `src/backend/lychd/config/runes/` (`base.py`, `animation.py`, `protocol.py`) and `config/toml.py`. Today the app can already load settings. Check how much typed Rune loading exists before designing a new loader.
 2. Read `docs/covenants/08-services.md` ("Deployment definitions": the definition records a stable service ID, image reference, arguments, ports, mounts) and `12-configuration.md` ("Configuration modes").
@@ -740,8 +745,8 @@ This one is your lead, and a good deal of the groundwork exists:
 | --- | --- |
 | State | Open, project status **Backlog** |
 | Author | zenithruneblade |
-| Assignees | NavSrijan, geeked-anshuk666 |
-| Created / updated | 2026-12-10 00:04 / 2026-12-10 13:46 (UTC) |
+| Assignees | geeked-anshuk666 (NavSrijan was removed on 11 Dec) |
+| Created / updated | 2026-12-10 00:04 / 2026-12-11 14:29 (UTC) |
 | Parent | #16 |
 | Sub-issues | none |
 | Comments | 1 |
@@ -759,11 +764,11 @@ This one is your lead, and a good deal of the groundwork exists:
 
 ### Comments (verbatim)
 
-**morichika33**, 2026-12-10 13:38 UTC, last edited 13:46 UTC ([link](https://github.com/hexanomicon/lychd/issues/19#issuecomment-7587873574)):
+**morichika33**, 2026-12-10 13:38 UTC, last edited 2026-12-11 14:12 UTC ([link](https://github.com/hexanomicon/lychd/issues/19#issuecomment-7587873574)):
 
 > A health check of the foundation before we build on it. Is config loading right, which database tables do we really need, how do migrations and background workers start, does the app start fast, and are the folder layout, Makefile, pyproject.toml and contributor docs correct? It's done when the app starts, passes a health check and talks to the database.
 >
-> Lead Kiran, supported by Chirayu and Debayan
+> Lead Anshuk
 
 ### In plain words
 
@@ -777,7 +782,7 @@ Before anything can install or register Vessel, Vessel itself has to be **a clea
 
 Done means: the app starts, passes the HTTP health check (`GET /health`, which already returns `{"status": "ok"}`), and talks to the database.
 
-**Conflict to resolve:** the issue body says Anshuk leads (with Nav). The comment says "Lead Kiran, supported by Chirayu and Debayan." These disagree. See the end of this file.
+**Leadership is now settled:** you are the sole assignee, the comment says "Lead Anshuk", and the body says Anshuk leads. (Earlier the comment said "Lead Kiran, supported by Chirayu and Debayan"; it was edited on 11 Dec.) The body still mentions Nav as supporting, but Nav is no longer assigned.
 
 ### How to approach it
 
@@ -1381,8 +1386,9 @@ A knowledge-transfer task for Chirayu: study Runes, how Docker and Podman were u
 
 These are discrepancies I found while reading. None of them is mine to settle; they are worth raising with the team.
 
-1. **Who leads #19?** The issue body says "Anshuk leads this issue, with Nav supporting." The comment on it says "Lead Kiran, supported by Chirayu and Debayan." The assignees are NavSrijan and geeked-anshuk666. Ask which is current. The same comment author (`morichika33`) wrote the leadership line on #17, #18 and #19.
-2. **Who leads #10?** The comment says "Debayan, Kiran and Chirayu lead, Nav and Anshuk can be supporter in need." The assignees are Kiran, Chirayu and `morichika33`. The comment names "Debayan" but no assignee has that name. `morichika33` is probably Debayan, but nothing in the issues confirms it.
+1. **#17 and #18 bodies disagree with their new assignees.** #17's body says "Nav leads, Anshuk supporting", but the assignee is now Kiran alone and a new comment says Kiran leads. #18's body says "Anshuk leads, Nav supporting", but the assignee is now Nav alone and the comment says Nav leads. Neither body has been edited. (#19 is now consistent: you are the assignee and the comment says "Lead Anshuk".)
+2. **Who leads #10?** The comment now says "Lead by Chirayu & Debayan" and Kiran was removed as assignee (assignees: Chirayu and `morichika33`). The comment names "Debayan" but no assignee has that name. `morichika33` is probably Debayan, but nothing in the issues confirms it. Kiran now only has #11, #13, #14, #15 and #17.
+   - **Ownership of #17 and #18 is a split from the 'every issue has both Anshuk and Nav' pattern.** #16 (the parent) still lists both of you, so confirm who covers #17 (Kiran) and #18 (Nav) when you integrate in #20 and #21.
 3. **`clients/web` vs `src/clients/web`.** #11 says to set up SvelteKit in `clients/web`. In the current repo the folder is `src/clients/web`, and `Makefile` and `CONTRIBUTING.md` already point there.
 4. **Links point at the `boostrap` branch** (note the spelling). Most of the issue links (docs, Summoning, platform differences) go to `boostrap`, not `dev`. The same docs are now on `dev` and `main`, so the content matches, but the links will drift if `boostrap` is deleted. `boostrap` is also the base branch of open PR #9.
 5. **No issue covers the container image's build file or the release/packaging side** except by mention in #19 ("a runnable, pinned container image"). There is no `Containerfile` in the repo yet.
@@ -1395,10 +1401,10 @@ These are discrepancies I found while reading. None of them is mine to settle; t
 
 # PART G: a suggested order for you (your opinion matters more than mine)
 
-Based on dependencies, for the issues assigned to you (#16 to #26):
+Based on dependencies, for the issues assigned to you (#16, #19 and #20 to #26 after the 11 Dec changes):
 
-1. **#19** first (Vessel starts cleanly), because #20 and #21 both need a Vessel that starts. Sort out the leadership question first.
-2. **#17** and **#18** in parallel with Nav (#17 is Nav's lead, #18 is yours).
+1. **#19** first (Vessel starts cleanly), because #20 and #21 both need a Vessel that starts. You are now the sole assignee and lead.
+2. **#17** (Kiran) and **#18** (Nav) are now owned by others. You only support them, but #20 and #21 depend on both, so review their interfaces early.
 3. **#20** once #18's service definitions exist.
 4. **#22** as an ongoing review starting after the first of #17/#20 has a draft interface.
 5. **#21** once #17, #18 and #20 work, and write `docs/summoning.md` as you go.
@@ -1407,7 +1413,7 @@ Based on dependencies, for the issues assigned to you (#16 to #26):
 
 Things to do in the next few days regardless of order:
 
-- Ask the team the two "who leads this?" questions (#10, #19).
+- Confirm with the team that #17 (Kiran) and #18 (Nav) are meant to move away from you, and fix their bodies if so. Also confirm who "Debayan" is on #10.
 - Decide the two open questions in #18 (`Field(description=…)` vs docstring; Jinja2 templates or not), because they affect everything built after.
 - Get a Mac and a Windows test environment lined up for #24 and #25.
 
