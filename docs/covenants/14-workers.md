@@ -15,9 +15,16 @@ icon: material/excavator
 
 1. **Storage** — queued jobs must survive a restart without a separate broker service.
 2. **Concurrency** — adding HTTP processes must leave job concurrency unchanged.
+3. **Safe start** — the worker must not take jobs until the database accepts connections and its schema is current.
 
 ## Decision
 
 `litestar-queues` stores jobs in the server’s PostgreSQL database through `asyncpg` (R1). A separate worker runs one job at a time by default (R2). The limit applies per worker process.
 
 Jobs that need stored records carry their IDs so the worker can load them with its own database session. The `worker-probe` command verifies R1 by reading the stored result after the worker exits.
+
+### Starting the worker
+
+A deployment step applies migrations before Vessel and the worker start (R3). Vessel does not migrate at startup, so several Vessels can start together and the web process holds no schema-changing duty. The worker starts with `litestar queues run`.
+
+Before it takes jobs, the worker confirms that the database answers and the stored schema revision matches the code. If not, it exits non-zero and prints the reason, and the service manager restarts it. A small check command (proposed) runs this test, and the [readiness check](11-backend.md#decision) shares its database probe.
