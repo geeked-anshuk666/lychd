@@ -53,6 +53,12 @@ Managed containers for Vessel, PostgreSQL, and Animators follow this service lif
 
 Prefer Podman Quadlets for managed containers. On Linux, the host’s systemd owns the units. On macOS and Windows, one systemd instance in the running Podman Machine can supervise multiple containers. The workload images do not need their own systemd. The host Reactor coordinates [switches across service managers](../sepulcher/reactor.md#switching-soulstones). [Quadlet](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html) · [Podman Machine](https://docs.podman.io/en/latest/markdown/podman-machine-init.1.html)
 
+### Vessel image
+
+The Containerfile builds one image for Vessel for R1. Its base image is pinned by digest, and a builder stage installs the locked dependencies with the `server` extra so the final stage carries no build tools. The image holds no secret and no `lychd.toml`.
+
+The deployment definition maps the host user into the container, so the image cannot rely on a named user, a home directory or a writable application directory. The image sets `LITESTAR_APP` and starts Vessel with `litestar run`, which reads the listener address from the environment. The deployment definition supplies `LITESTAR_HOST` and `LITESTAR_PORT`, mounts the Codex read-only under `XDG_CONFIG_HOME`, and delivers secrets as environment variables from the engine's secret store. The same image runs the migration and worker commands. [Vessel](../sepulcher/vessel/index.md#starting)
+
 ### Deployment definitions
 
 The host deployment writer produces a deployment definition for each managed container from an operator-approved copy of its Rune. It records a stable service ID, image reference, arguments, ports, and mounts. Updates to a writable Codex take effect for Vessel when it reloads settings. Updating the installed service definition uses the host approval path. The Containerfile describes how to build the image. The installer registers native services through the host adapter. [Configuration modes](12-configuration.md#configuration-modes)
