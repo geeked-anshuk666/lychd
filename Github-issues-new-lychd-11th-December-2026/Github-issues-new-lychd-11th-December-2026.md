@@ -1436,3 +1436,72 @@ Rules that apply to every PR you open on these issues:
 ---
 
 *Compiled on 11 December 2026 from the GitHub issues of `hexanomicon/lychd` and the repo at commit `fca59a1`. I read all 154 Markdown pages under `docs/`, `CONTRIBUTING.md`, `AGENTS.md`, the `Makefile`, the CI workflow `python.yml`, and the backend files named in the text (not every source file). The original text of every issue and comment is reproduced unchanged. Everything under "In plain words", "How to approach it" and "What it touches" is my interpretation and should be checked against the repo.*
+
+---
+
+## Update, 18 December 2026
+
+Checked `hexanomicon/lychd` on 18 Dec. `dev` and `main` have no new commits (still `fca59a1`). Activity is on branches and pull requests only.
+
+| PR | Author | State | What changed |
+| --- | --- | --- | --- |
+| #27 `feature/18-bind` | Nav | Open, no longer a draft, 5 commits | `lychd bind` now registers Quadlets with systemd (`--dry-run`, `--force-stop`, `lychd unbind`). PostgreSQL data is the host folder `~/.local/share/lychd/postgres/data` (not a Podman volume), run as UID 999 with `keep-id`. Vessel gets `SERVER__DATABASE__HOST=postgres` for managed PostgreSQL. `~/` works in `models_dir` (mounted through `%h`); library and work folders need full paths. `runes/animator/` is now `runes/animators/`. New `docs/deployments/startup.md`. No worker or migrate unit. Real Vessel image still needs #19. |
+| #28 `docs/nexus-paths` | Chirayu | Open | Sigils docs from #30 merged into its branch on 15 Dec. |
+| #29 `docs/nexus-a2a` | morichika33 | Draft | Revision 3 after the 15 and 17 Dec meetings. PRD at prd.snayu.ai/lychd-nexus-a2a. |
+| #9 `feature/bootstrap-paths` | Chirayu | Open | Unchanged since 9 Dec. |
+
+Issues: only #18 was touched (17 Dec). Assignees and comments on #10, #17 and #19 are unchanged since 11 Dec.
+
+
+---
+
+## Update, 24 December 2026
+
+Source: GitHub connector, read on 24 Dec. Nothing above this line was edited, so the older sections describe the issues as they were on 11 and 18 Dec.
+
+**What was read for this update.** Full bodies of #16, #18, #19, #20, #21, #22, #25 and #26. All comments on #16, #17, #18 and #19. The bodies of #17, #23 and #24 were not re-read (Zenith says he updated #17's description). #10 to #15 show no change since 9 to 11 Dec.
+
+**Zenith rewrote the bootstrap issues.** Between about 01:23 and 01:25 UTC on 23 Dec he edited the bodies of #16 to #26. He also commented on #16 (01:58) and #17 (01:58), and on PR #27 (01:55) and PR #38 (18:04 on 22 Dec).
+
+**Assignees now.**
+
+| Issue | Assignees | Lead named in the body |
+| --- | --- | --- |
+| #16 | NavSrijan, geeked-anshuk666 | Anshuk |
+| #17 | Kiranchaudhary537 | Kiran (comment) |
+| #18 | NavSrijan | Nav |
+| #19 | geeked-anshuk666 | Anshuk, Nav supporting |
+| #20 to #26 | NavSrijan, geeked-anshuk666 | Anshuk, Nav supporting |
+
+**#19 "Prepare Vessel for its first start" (the startup contract).**
+
+1. Fresh cluster: PostgreSQL initialisation creates the three database roles and required extensions once. Bootstrap access is only for provisioning and explicit repair. A one-shot command from the Vessel image applies the initial migrations as owner.
+2. Ordinary start: Vessel launches once with runtime credentials, checks the revision and required tables before serving, and stops on an incompatible or unknown schema. No privileged setup or migration on restart.
+3. Upgrade or restore: only the approved one-shot migration job gets the owner credential. A schema mismatch at normal startup never triggers it.
+4. Runtime gets only the operations it needs on application objects. `lychd_db_version` stays read-only for it even if a migration fails. No broad grant followed by a later revoke.
+5. Deployment credentials come from mounted files. No overrides through generic settings, environment variables or TOML.
+6. Vessel supervises one Ghoul in the same container, starts it after the HTTP listener is up, bounds restarts, and tests liveness, readiness, database access and a worker probe.
+7. Update the Vessel startup sequence from #39, Covenants 8 and 14, and the developer commands (project tree, Makefile, `pyproject.toml`, `AGENTS.md`, `CONTRIBUTING.md`).
+
+**Decisions confirmed by Zenith** (PR #27 comment, 23 Dec 01:55 UTC): drop native Vessel, `server.container = false`, external PostgreSQL, `managed = false` and the memory profile. Use the local `localhost/lychd` image pinned by digest with `Pull=never`, a numeric non-root UID and separate files under `/run/secrets/`. The bootstrap password is for initial provisioning and explicit admin repair only. An ordinary restart runs Vessel once with no setup or preparation job. Retained database: reuse matching credentials, stop on missing roles, a credential mismatch or an unknown revision, never silently reset passwords or change ownership. #20 and #21 handle automatic first start. The full upgrade and recovery workflow comes later. On PR #38 (22 Dec) he also said containers only, role split fine, and systemd `After=` dependency fine, with Reactor needing a PostgreSQL rollback if the database is corrupted.
+
+**Other issues, in short.**
+
+- #16: host runs Reactor. PostgreSQL, Vessel and Soulstones run in rootless Podman containers through Quadlets. The Ghoul runs under Vessel. TCP and UDP are closed by default. Approved external HTTP goes through a separate nono proxy that alone holds provider keys. Host approval controls mounts, network grants, secrets, image selection and upgrades.
+- #17: uninstall removes the whole verified managed installation by default, with `--keep-*` options, abort if LychD is running, confirmation first, and nonzero exit on cancel or failure. Install runs as the current user, refuses root and generates an admin script. Drop `--wipe`, `--force-new` and (proposed) the install record. Btrfs subvolume for `postgres/data/` on a fresh install when usable, otherwise a hint. `platformdirs` behind `SystemRoots`, coordinated with Chirayu.
+- #18: `bind` must reject native Vessel, external PostgreSQL, `managed = false` and the memory profile, use named Podman secrets as files, add a separate one-shot migration unit, check access with the real numeric UID, and validate against host-approved policy.
+- #20: the installer registers services, Reactor starts and stops them by stable ID, systemd dependencies per operation, serialized start requests, failed migration leaves HTTP and the Ghoul stopped.
+- #21: `lychd init` with three integration tests (immediate, on demand, retained database).
+- #22 to #26: schedule and scope refined. #26 waits for #21, #23 and #11.
+
+**Pull requests.**
+
+| PR | State on 24 Dec |
+| --- | --- |
+| #27 Nav, `lychd bind` | Open. 21 commits. Services `lychd-provision`, `lychd-migrate`, `lychd-vessel`. Secrets as files. Local image pinned by digest. Roles `lychd_owner` and `lychd_runtime`. Names awaiting #19's agreement: `lychd db prepare`, secret files `lychd_db_owner_password`, `lychd_db_runtime_password`, `lychd_app_secret_key`, variables `SERVER__DATABASE__USER` and `SERVER__DATABASE__PASSWORD_SECRET`. |
+| #40 Nav, host policy | Open, stacked on #27. `bind` checks `reactor/policy.toml`. No comments. |
+| #38 and #39 (Anshuk, docs) | Merged on 22 and 23 Dec. #39 is partly out of date against Zenith's 23 Dec contract. |
+| #28 Chirayu, Nexus paths docs | Merged 23 Dec. |
+| #29 Debayan, A2A docs | Draft, unchanged since 17 Dec. |
+| #31 Kiran | Merged 21 Dec. #32 to #37 open and stacked, unchanged since 20 Dec. |
+| #9 Chirayu | Open, unchanged since 9 Dec. |
