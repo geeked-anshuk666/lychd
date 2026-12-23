@@ -20,6 +20,7 @@ from structlog.testing import capture_logs
 from lychd import app
 from lychd.config import settings
 from lychd.config.server import ServerSettings
+from lychd.server.startup import verify_database_on_startup
 
 
 @pytest.fixture
@@ -49,6 +50,20 @@ def test_memory_profile_skips_database_and_queue(server_settings: ServerSettings
     server_settings.database.profile = "memory"
 
     assert not any(isinstance(plugin, (SQLAlchemyPlugin, QueuePlugin)) for plugin in app.create_app().plugins)
+
+
+@pytest.mark.integration
+def test_startup_checks_the_schema_only_when_postgres_is_enabled(server_settings: ServerSettings) -> None:
+    """Register the schema check with PostgreSQL and skip it for the memory profile.
+
+    Args:
+        server_settings (ServerSettings): Settings read by the application factory.
+    """
+    server_settings.database.profile = "memory"
+    assert verify_database_on_startup not in app.create_app().on_startup
+
+    server_settings.database.profile = "postgres"
+    assert verify_database_on_startup in app.create_app().on_startup
 
 
 @pytest.mark.integration
