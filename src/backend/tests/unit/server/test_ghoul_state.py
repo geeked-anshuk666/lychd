@@ -81,6 +81,7 @@ def test_only_a_fresh_running_state_is_operational() -> None:
     assert is_operational(running, now=110.0, max_age=30.0)
     assert not is_operational(running, now=131.0, max_age=30.0)
     assert not is_operational(GhoulState(GhoulPhase.RESTARTING, updated_at=100.0), now=101.0)
+    assert not is_operational(GhoulState(GhoulPhase.STOPPING, updated_at=100.0), now=101.0)
     assert not is_operational(GhoulState(GhoulPhase.FAILED, updated_at=100.0), now=101.0)
     assert not is_operational(None, now=101.0)
 

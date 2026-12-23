@@ -22,6 +22,7 @@ class GhoulPhase(StrEnum):
     STARTING = "starting"
     RUNNING = "running"
     RESTARTING = "restarting"
+    STOPPING = "stopping"
     FAILED = "failed"
 
 
