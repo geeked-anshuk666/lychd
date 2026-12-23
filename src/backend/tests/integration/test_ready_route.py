@@ -106,6 +106,7 @@ async def test_not_ready_when_the_ghoul_has_not_reported(tmp_path: Path) -> None
         response = await client.get("/health/ready")
 
     assert response.status_code == 503
+    assert response.headers["content-type"].startswith("application/problem+json")
     body = response.json()
     assert body["detail"] == "Vessel is not ready: ghoul."
     assert {check["name"]: check["ok"] for check in body["checks"]} == {

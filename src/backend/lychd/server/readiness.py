@@ -7,8 +7,7 @@ from dataclasses import dataclass
 from http import HTTPStatus
 from typing import TYPE_CHECKING, Any, Final
 
-from litestar import get
-from litestar.plugins.problem_details import ProblemDetailsException
+from litestar import Response, get
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from lychd.db.schema import check_schema
@@ -78,28 +77,32 @@ def check_ghoul(state_dir: Path | None = None) -> ReadinessCheck:
     return ReadinessCheck("ghoul", ok=False, message=f"The Ghoul is not operational ({phase}).")
 
 
-def to_response(checks: list[ReadinessCheck]) -> dict[str, Any]:
+def to_response(checks: list[ReadinessCheck]) -> Response[dict[str, Any]]:
     """Return the body for a ready Vessel, or raise Problem Details for one that is not.
 
     Args:
         checks (list[ReadinessCheck]): Every check that ran.
 
     Returns:
-        dict[str, Any]: The `ready` status and each check.
-
-    Raises:
-        ProblemDetailsException: At least one check failed. The status is 503.
+        Response[dict[str, Any]]: Status 200 with each check, or status 503 as Problem Details that names the
+            failed checks and carries every result. The 503 is a normal answer and not an exception, so a probe
+            that polls it does not fill the log with tracebacks.
     """
     listed = [{"name": check.name, "ok": check.ok, "message": check.message} for check in checks]
     failed = [check.name for check in checks if not check.ok]
     if failed:
-        raise ProblemDetailsException(
+        return Response(
+            {
+                "type": "about:blank",
+                "title": "Not ready",
+                "status": HTTPStatus.SERVICE_UNAVAILABLE,
+                "detail": f"Vessel is not ready: {', '.join(failed)}.",
+                "checks": listed,
+            },
             status_code=HTTPStatus.SERVICE_UNAVAILABLE,
-            title="Not ready",
-            detail=f"Vessel is not ready: {', '.join(failed)}.",
-            extra={"checks": listed},
+            media_type="application/problem+json",
         )
-    return {"status": "ready", "checks": listed}
+    return Response({"status": "ready", "checks": listed}, status_code=HTTPStatus.OK)
 
 
 def build_ready_route(*, database: bool, state_dir: Path | None = None) -> HTTPRouteHandler:
@@ -114,22 +117,22 @@ def build_ready_route(*, database: bool, state_dir: Path | None = None) -> HTTPR
     """
     description = "Check whether Vessel can take work. It reads state and changes nothing."
 
-    async def ready_with_database(db_engine: Any) -> dict[str, Any]:
+    async def ready_with_database(db_engine: Any) -> Response[dict[str, Any]]:
         """Report readiness using the application's database engine.
 
         Args:
             db_engine (Any): The AsyncEngine that the SQLAlchemy plugin injects.
 
         Returns:
-            dict[str, Any]: The `ready` status and each check.
+            Response[dict[str, Any]]: The readiness answer.
         """
         return to_response([*await check_database(db_engine), check_ghoul(state_dir)])
 
-    async def ready_without_database() -> dict[str, Any]:
+    async def ready_without_database() -> Response[dict[str, Any]]:
         """Report that PostgreSQL is not configured.
 
         Returns:
-            dict[str, Any]: Never returns normally, because without a database Vessel is not ready.
+            Response[dict[str, Any]]: Always the 503 answer, because without a database Vessel is not ready.
         """
         return to_response([*await check_database(None), check_ghoul(state_dir)])
 

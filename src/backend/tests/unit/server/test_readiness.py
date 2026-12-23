@@ -7,7 +7,6 @@ from contextlib import asynccontextmanager
 from typing import TYPE_CHECKING, Any
 
 import pytest
-from litestar.plugins.problem_details import ProblemDetailsException
 
 from lychd.db.schema import REQUIRED_TABLES, VERSION_TABLE, load_migrations
 from lychd.server.ghoul_state import GhoulPhase, GhoulState, write_state
@@ -160,20 +159,22 @@ def test_restarting_ghoul_is_named_in_the_message(tmp_path: Path) -> None:
 
 @pytest.mark.unit
 def test_all_checks_passing_returns_a_ready_body() -> None:
-    """Return the status and each check."""
-    body = to_response([ReadinessCheck("database", ok=True, message="fine")])
+    """Return status 200 with the status and each check."""
+    response = to_response([ReadinessCheck("database", ok=True, message="fine")])
 
-    assert body == {"status": "ready", "checks": [{"name": "database", "ok": True, "message": "fine"}]}
+    assert response.status_code == 200
+    assert response.content == {"status": "ready", "checks": [{"name": "database", "ok": True, "message": "fine"}]}
 
 
 @pytest.mark.unit
-def test_any_failing_check_raises_service_unavailable() -> None:
-    """Raise a 503 that names every failing check and carries all results."""
-    with pytest.raises(ProblemDetailsException) as error:
-        to_response(
-            [ReadinessCheck("database", ok=True, message="ok"), ReadinessCheck("ghoul", ok=False, message="no")]
-        )
+def test_any_failing_check_returns_service_unavailable_without_raising() -> None:
+    """Answer 503 Problem Details that name every failing check and carry all results."""
+    response = to_response(
+        [ReadinessCheck("database", ok=True, message="ok"), ReadinessCheck("ghoul", ok=False, message="no")]
+    )
 
-    assert error.value.status_code == 503
-    assert error.value.detail == "Vessel is not ready: ghoul."
-    assert len(error.value.extra["checks"]) == 2  # type: ignore[index]
+    assert response.status_code == 503
+    assert response.media_type == "application/problem+json"
+    assert response.content["detail"] == "Vessel is not ready: ghoul."
+    assert response.content["status"] == 503
+    assert len(response.content["checks"]) == 2
