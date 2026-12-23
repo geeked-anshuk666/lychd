@@ -63,6 +63,7 @@ class AppInit:
 
         from lychd.__about__ import __version__
         from lychd.config.components import build_cors_config, build_csrf_config
+        from lychd.config.db import build_database_config
         from lychd.config.execution import ExecutionSettings
         from lychd.config.settings import LychdSettings
         from lychd.domain.altar.nexus.files import build_nexus_file_route
@@ -70,6 +71,7 @@ class AppInit:
         from lychd.domain.altar.nexus.sandbox.paths.controllers import build_paths_routes
         from lychd.domain.altar.nexus.security import NEXUS_SCHEMES
         from lychd.server.plugins import build_plugins
+        from lychd.server.readiness import build_ready_route
 
         # Application metadata and OpenAPI
         settings = self.settings
@@ -95,6 +97,7 @@ class AppInit:
                 get("/health", operation_id="health", description="Check whether Vessel is serving HTTP.", security=[])(
                     health
                 ),
+                build_ready_route(database=build_database_config(settings.database) is not None),
                 build_nexus_file_route(paths, settings.web),
                 *build_paths_routes(paths, operator_token),
                 build_execution_route(self.execution or ExecutionSettings(), operator_token),
