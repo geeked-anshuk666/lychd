@@ -37,6 +37,10 @@ Submit an on-demand worker probe with `litestar --app lychd.app:create_app worke
 
 With a Docker-compatible container runtime available, `make test-worker` runs the full check against a fresh PostgreSQL container.
 
+### Vessel image
+
+`make image` builds the Vessel image as `localhost/lychd:latest` with Podman. The image holds no secret and no `lychd.toml`, and credentials reach it as files under `/run/secrets`. The same image runs two commands. `python -m lychd.runtime` starts HTTP and then the Ghoul, and `lychd db prepare` runs the migrations as the table owner. A normal start never migrates. After changing the `Containerfile`, rebuild the image and check that both commands still start.
+
 ## Pull Requests
 
 Branch from `dev` and open PRs against `dev`. Update affected docs, navigation, and rules in the same PR.

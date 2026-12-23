@@ -105,6 +105,10 @@ test: ## Run backend tests or select them with TARGET, K and N
 test-worker: ## Run the worker end-to-end test in a disposable PostgreSQL container
 	@uv run --locked --no-dev --group test --group container-test --extra server pytest e2e/test_worker.py
 
+.PHONY: image
+image: ## Build the Vessel image as localhost/lychd:latest with Podman
+	@podman build --tag localhost/lychd:latest --file Containerfile .
+
 .PHONY: coverage
 coverage: ## Measure branch coverage across the full Python package
 	@uv run --locked --extra server pytest --cov -- $${TARGET:+"$$TARGET"}
