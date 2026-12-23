@@ -16,12 +16,14 @@ from testcontainers.community.postgres import PostgresContainer
 
 @pytest.fixture
 def postgres() -> Iterator[str]:
-    """Start an empty database dedicated to this test.
+    """Start an empty database dedicated to this test, with the runtime role that provisioning creates.
 
     Yields:
         str: PostgreSQL URL for the container, reachable by the worker and CLI.
     """
     with PostgresContainer("docker.io/library/postgres:16", password=token_hex(16), driver="asyncpg") as database:
+        # The migrations grant access to this role, and provisioning creates it before any migration runs.
+        database.exec(["psql", "-U", database.username, "-d", database.dbname, "-c", 'CREATE ROLE "lychd_runtime"'])
         yield database.get_connection_url()
 
 
