@@ -39,7 +39,7 @@ With a Docker-compatible container runtime available, `make test-worker` runs th
 
 ### Vessel image
 
-`make image` builds the Vessel image as `localhost/lychd:latest` with Podman. The image holds no secret and no `lychd.toml`, and credentials reach it as files under `/run/secrets`. The same image runs two commands. `python -m lychd.runtime` starts HTTP and then the Ghoul, and `lychd db prepare` runs the migrations as the table owner. A normal start never migrates. After changing the `Containerfile`, rebuild the image and check that both commands still start.
+`make image` builds the Vessel image as `localhost/lychd:latest` with Podman. The image holds no secret and no `lychd.toml`, and credentials reach it as files under `/run/secrets`. The same image runs two commands. `python -m lychd.runtime` starts HTTP and then the Ghoul, and `lychd db prepare` runs the migrations as the table owner. A normal start never migrates. After changing the `Containerfile` or the start sequence, run `make image` and then `make test-vessel`. The test migrates a disposable PostgreSQL container, starts Vessel from the image and checks the grants, readiness, a killed Ghoul, a stopped database, an unmigrated database and a clean stop. With Podman, set `DOCKER_HOST` to the Podman socket and `TESTCONTAINERS_RYUK_DISABLED=true` first.
 
 ## Pull Requests
 

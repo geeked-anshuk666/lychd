@@ -109,6 +109,10 @@ test-worker: ## Run the worker end-to-end test in a disposable PostgreSQL contai
 image: ## Build the Vessel image as localhost/lychd:latest with Podman
 	@podman build --tag localhost/lychd:latest --file Containerfile .
 
+.PHONY: test-vessel
+test-vessel: ## Run the Vessel start end-to-end test against the built image (needs make image)
+	@uv run --locked --no-dev --group test --group container-test --extra server pytest e2e/test_vessel_start.py
+
 .PHONY: coverage
 coverage: ## Measure branch coverage across the full Python package
 	@uv run --locked --extra server pytest --cov -- $${TARGET:+"$$TARGET"}
